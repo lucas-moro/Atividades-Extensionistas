@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plataforma de Inclusão Digital</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f8;
+    padding:20px;
+    color:#333;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+header{
+    background:#1565c0;
+    color:white;
+    text-align:center;
+    padding:30px;
+    border-radius:15px;
+    margin-bottom:20px;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    margin-bottom:20px;
+    border-radius:15px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.15);
+}
+
+h2{
+    color:#1565c0;
+    margin-bottom:15px;
+}
+
+p{
+    line-height:1.7;
+    margin-bottom:10px;
+}
+
+ul{
+    padding-left:25px;
+}
+
+li{
+    margin-bottom:8px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:18px;
+    font-weight:bold;
+}
+
+.primary{
+    background:#1565c0;
+    color:white;
+}
+
+.quiz-btn{
+    background:#e3f2fd;
+}
+
+.quiz-btn:hover{
+    background:#bbdefb;
+}
+
+.correct{
+    background:#4caf50 !important;
+    color:white;
+}
+
+.wrong{
+    background:#f44336 !important;
+    color:white;
+}
+
+.result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+    text-align:center;
+}
+
+input[type="text"]{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+footer{
+    text-align:center;
+    margin-top:30px;
+    color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>Plataforma de Inclusão Digital</h1>
+<p>Tecnologia Aplicada à Inclusão Digital</p>
+</header>
+
+<div class="card">
+
+<h2>Diagnóstico Inicial</h2>
+
+<p>Antes da oficina, responda às perguntas abaixo:</p>
+
+<label>Nome:</label>
+<input type="text" placeholder="Digite seu nome">
+
+<p>Você sabe usar o Google?</p>
+<input type="radio" name="google"> Sim
+<input type="radio" name="google"> Não
+
+<br><br>
+
+<p>Você sabe enviar e-mails?</p>
+<input type="radio" name="email"> Sim
+<input type="radio" name="email"> Não
+
+<br><br>
+
+<p>Você sabe utilizar WhatsApp?</p>
+<input type="radio" name="zap"> Sim
+<input type="radio" name="zap"> Não
+
+<br><br>
+
+<p>Você sabe fazer videochamadas?</p>
+<input type="radio" name="video"> Sim
+<input type="radio" name="video"> Não
+
+</div>
+
+<div class="card">
+
+<h2>O que é Internet?</h2>
+
+<p>
+A internet é uma rede mundial que conecta pessoas e dispositivos.
+Por meio dela podemos acessar informações, estudar, conversar,
+assistir vídeos e realizar diversas atividades.
+</p>
+
+<p>
+O Google é uma das ferramentas mais utilizadas para pesquisar informações.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Como Utilizar o E-mail</h2>
+
+<p>
+O e-mail é utilizado para enviar e receber mensagens digitais.
+</p>
+
+<ul>
+<li>Receber documentos</li>
+<li>Enviar mensagens</li>
+<li>Cadastrar-se em serviços online</li>
+<li>Receber informações importantes</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Redes Sociais</h2>
+
+<p>
+As redes sociais permitem a comunicação entre pessoas.
+</p>
+
+<ul>
+<li>WhatsApp</li>
+<li>Facebook</li>
+<li>Instagram</li>
+<li>Telegram</li>
+</ul>
+
+<p>
+Nunca compartilhe senhas ou dados bancários com desconhecidos.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Segurança Digital</h2>
+
+<ul>
+<li>Não clique em links suspeitos.</li>
+<li>Não compartilhe senhas.</li>
+<li>Desconfie de mensagens pedindo dinheiro.</li>
+<li>Confirme informações com familiares.</li>
+<li>Mantenha seus aplicativos atualizados.</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+</div>
+
+<div class="card">
+
+<h2>Avaliação Final</h2>
+
+<p><strong>1.</strong> O que é a internet?</p>
+
+<button class="quiz-btn"
+onclick="answer(1,true,this)">
+Rede mundial de computadores
+</button>
+
+<button class="quiz-btn"
+onclick="answer(1,false,this)">
+Um aplicativo de celular
+</button>
+
+<hr><br>
+
+<p><strong>2.</strong> Para que serve o e-mail?</p>
+
+<button class="quiz-btn"
+onclick="answer(2,true,this)">
+Enviar e receber mensagens
+</button>
+
+<button class="quiz-btn"
+onclick="answer(2,false,this)">
+Fazer ligações telefônicas
+</button>
+
+<hr><br>
+
+<p><strong>3.</strong> Qual é uma rede social?</p>
+
+<button class="quiz-btn"
+onclick="answer(3,true,this)">
+WhatsApp
+</button>
+
+<button class="quiz-btn"
+onclick="answer(3,false,this)">
+Calculadora
+</button>
+
+<hr><br>
+
+<p><strong>4.</strong> É seguro compartilhar senhas?</p>
+
+<button class="quiz-btn"
+onclick="answer(4,false,this)">
+Sim
+</button>
+
+<button class="quiz-btn"
+onclick="answer(4,true,this)">
+Não
+</button>
+
+<hr><br>
+
+<p><strong>5.</strong> O que fazer diante de uma mensagem suspeita?</p>
+
+<button class="quiz-btn"
+onclick="answer(5,true,this)">
+Verificar a origem da mensagem
+</button>
+
+<button class="quiz-btn"
+onclick="answer(5,false,this)">
+Clicar imediatamente
+</button>
+
+<br><br>
+
+<button class="primary" onclick="showResult()">
+Finalizar Avaliação
+</button>
+
+<div id="result" class="result"></div>
+
+</div>
+
+<footer>
+Projeto desenvolvido por Lucas Moro Iroldi - RU 5320167
+</footer>
+
+</div>
+
+<script>
+
+let score = 0;
+let answered = {};
+
+function answer(question, correct, button){
+
+    if(answered[question]) return;
+
+    answered[question] = true;
+
+    if(correct){
+        score++;
+        button.classList.add("correct");
+        button.innerHTML += " ✓";
+    }else{
+        button.classList.add("wrong");
+        button.innerHTML += " ✗";
+    }
+}
+
+function showResult(){
+
+    let message = "";
+
+    if(score === 5){
+        message = "Excelente! Você acertou todas as questões.";
+    }
+    else if(score >= 3){
+        message = "Muito bem! Você demonstrou boa compreensão do conteúdo.";
+    }
+    else{
+        message = "Continue praticando para melhorar seus conhecimentos digitais.";
+    }
+
+    document.getElementById("result").innerHTML =
+        "Pontuação: " + score + "/5<br><br>" + message;
+}
+
+</script>
+
+</body>
+</html>
